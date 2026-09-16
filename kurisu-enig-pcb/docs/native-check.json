@@ -1,0 +1,98 @@
+{
+  "native_project": "hardware/project/kurisu-enig.epro",
+  "artwork_matches_current_layers": true,
+  "checks": [
+    {
+      "layer": 2,
+      "file": "B_Cu",
+      "shape_iou_after_bbox_normalization": 0.9981411659240119,
+      "anchor_xy_mm": [
+        0.74000106,
+        -0.74000106
+      ],
+      "size_wh_mm": [
+        48.395001,
+        98.37000137999999
+      ],
+      "rotation": 0,
+      "stored_mirror": 1
+    },
+    {
+      "layer": 6,
+      "file": "B_Mask",
+      "shape_iou_after_bbox_normalization": 0.9981411659240119,
+      "anchor_xy_mm": [
+        0.74000106,
+        -0.74000106
+      ],
+      "size_wh_mm": [
+        48.395001,
+        98.37000137999999
+      ],
+      "rotation": 0,
+      "stored_mirror": 1
+    },
+    {
+      "layer": 4,
+      "file": "B_Silkscreen",
+      "shape_iou_after_bbox_normalization": 0.9676677669395146,
+      "anchor_xy_mm": [
+        8.198000114,
+        -7.579000081999999
+      ],
+      "size_wh_mm": [
+        37.659000119999995,
+        89.01100054
+      ],
+      "rotation": 0,
+      "stored_mirror": 1
+    },
+    {
+      "layer": 3,
+      "file": "F_Silkscreen",
+      "shape_iou_after_bbox_normalization": 0.9986728153185535,
+      "anchor_xy_mm": [
+        0.78000098,
+        -0.78000098
+      ],
+      "size_wh_mm": [
+        48.335999339999994,
+        98.30999896
+      ],
+      "rotation": 0,
+      "stored_mirror": 0
+    },
+    {
+      "layer": 1,
+      "file": "F_Cu",
+      "shape_iou_after_bbox_normalization": 0.9996576150097615,
+      "anchor_xy_mm": [
+        1.2200001,
+        -12.4189998
+      ],
+      "size_wh_mm": [
+        44.6540001,
+        79.83199934
+      ],
+      "rotation": 0,
+      "stored_mirror": 0
+    },
+    {
+      "layer": 5,
+      "file": "F_Mask",
+      "shape_iou_after_bbox_normalization": 0.9996576150097615,
+      "anchor_xy_mm": [
+        1.2200001,
+        -12.4189998
+      ],
+      "size_wh_mm": [
+        44.6540001,
+        79.83199934
+      ],
+      "rotation": 0,
+      "stored_mirror": 0
+    }
+  ],
+  "copper_opening_pairs_equal": true,
+  "scope": "Offline original-contour comparison; differences include EDA tracing. Does not certify native 3D, minimum clearances, DRC or Gerber."
+}

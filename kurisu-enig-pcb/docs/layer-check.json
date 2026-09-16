@@ -1,0 +1,135 @@
+{
+  "artwork_revision": "2026-09-14 title ENIG / V5.3 front base / V3 back",
+  "final_native_project_included": true,
+  "verified_gerber_included": false,
+  "layers": {
+    "F_Cu": {
+      "png_sha256": "0738656d27e756567763936a5c0a83fbb565d4d6a0790538f81b96e54ad19d97",
+      "pixel_canvas": [
+        2494,
+        4994
+      ],
+      "bbox_pixels_exclusive": [
+        61,
+        621,
+        2294,
+        4614
+      ],
+      "geometric_bbox_mm_y_down": [
+        1.2197554129911787,
+        12.418756507809372,
+        44.651046511627904,
+        79.85200440528635
+      ],
+      "svg_contours": 582
+    },
+    "F_Mask": {
+      "png_sha256": "0738656d27e756567763936a5c0a83fbb565d4d6a0790538f81b96e54ad19d97",
+      "pixel_canvas": [
+        2494,
+        4994
+      ],
+      "bbox_pixels_exclusive": [
+        61,
+        621,
+        2294,
+        4614
+      ],
+      "geometric_bbox_mm_y_down": [
+        1.2197554129911787,
+        12.418756507809372,
+        44.651046511627904,
+        79.85200440528635
+      ],
+      "svg_contours": 582
+    },
+    "F_Silkscreen": {
+      "png_sha256": "b68f59fb12110b57dcea653dea3115ab404e9ab2bc4b68c9da79d1f707fa7748",
+      "pixel_canvas": [
+        2494,
+        4994
+      ],
+      "bbox_pixels_exclusive": [
+        39,
+        39,
+        2456,
+        4956
+      ],
+      "geometric_bbox_mm_y_down": [
+        0.7798436246992781,
+        0.7799219062875451,
+        48.330308740978346,
+        98.33015418502204
+      ],
+      "svg_contours": 1141
+    },
+    "B_Cu": {
+      "png_sha256": "f97e3b469fcdfb12c90723863c848c2db8b51c2313e478c196c81d322a5bb0ba",
+      "pixel_canvas": [
+        2494,
+        4994
+      ],
+      "bbox_pixels_exclusive": [
+        37,
+        37,
+        2457,
+        4957
+      ],
+      "geometric_bbox_mm_y_down": [
+        0.7398516439454691,
+        0.739925911093312,
+        48.39029671210906,
+        98.39014817781339
+      ],
+      "svg_contours": 194
+    },
+    "B_Mask": {
+      "png_sha256": "f97e3b469fcdfb12c90723863c848c2db8b51c2313e478c196c81d322a5bb0ba",
+      "pixel_canvas": [
+        2494,
+        4994
+      ],
+      "bbox_pixels_exclusive": [
+        37,
+        37,
+        2457,
+        4957
+      ],
+      "geometric_bbox_mm_y_down": [
+        0.7398516439454691,
+        0.739925911093312,
+        48.39029671210906,
+        98.39014817781339
+      ],
+      "svg_contours": 194
+    },
+    "B_Silkscreen": {
+      "png_sha256": "ce479fc90d6b7392d7ef875fe77a110f081d63f5654ee00c174a2c10a92014ff",
+      "pixel_canvas": [
+        2494,
+        4994
+      ],
+      "bbox_pixels_exclusive": [
+        410,
+        379,
+        2293,
+        4831
+      ],
+      "geometric_bbox_mm_y_down": [
+        8.198356054530874,
+        7.579241089307169,
+        37.652449879711305,
+        89.03108530236284
+      ],
+      "svg_contours": 218
+    }
+  },
+  "checks": {
+    "copper_opening_pairs_equal": true,
+    "silk_exposed_copper_overlap_pixels": 0,
+    "art_outside_solid_board_pixels": 0,
+    "scope": "Offline layer and native contour comparison only; no native 3D/DRC or final Gerber validation was run during publication preparation."
+  },
+  "native_project_export_date": "2026-09-16",
+  "native_project_sha256": "d262c9c9808d0b0ed1aff295942bd6cf911dc71c2d7b7141dae5309efcc06982"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "layer": "F_Cu",
+    "binary_difference_pixels": 0,
+    "renderer": "Sharp/librsvg"
+  },
+  {
+    "layer": "F_Mask",
+    "binary_difference_pixels": 0,
+    "renderer": "Sharp/librsvg"
+  },
+  {
+    "layer": "F_Silkscreen",
+    "binary_difference_pixels": 0,
+    "renderer": "Sharp/librsvg"
+  },
+  {
+    "layer": "B_Cu",
+    "binary_difference_pixels": 0,
+    "renderer": "Sharp/librsvg"
+  },
+  {
+    "layer": "B_Mask",
+    "binary_difference_pixels": 0,
+    "renderer": "Sharp/librsvg"
+  },
+  {
+    "layer": "B_Silkscreen",
+    "binary_difference_pixels": 0,
+    "renderer": "Sharp/librsvg"
+  }
+]

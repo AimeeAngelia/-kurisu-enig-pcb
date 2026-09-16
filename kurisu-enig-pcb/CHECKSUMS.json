@@ -1,0 +1,126 @@
+{
+  ".gitattributes": {
+    "bytes": 162,
+    "sha256": "f12b3f20e0cdc47f875e760372737b68162bfcab3ce94b48fdb8981130710002"
+  },
+  ".gitignore": {
+    "bytes": 111,
+    "sha256": "d45363ec9ab20a46d916e8acf4bfe02f7e8fbebb58df7c85825a7c0a29d5a49f"
+  },
+  "docs/fabrication.md": {
+    "bytes": 2097,
+    "sha256": "7bfcea7cc6b97039cba2f9cac5fd5cce8dbe6f35ff44ba20539091b06d68e9ee"
+  },
+  "docs/files.md": {
+    "bytes": 2337,
+    "sha256": "90ffc0aa460f1c17042ac6560d7f4b7c8ab64103123d7541ed417e110115f40d"
+  },
+  "docs/layer-check.json": {
+    "bytes": 3419,
+    "sha256": "ef41a81d2635773087efe931fb6d9a434779f9542bd109283ed39a66c92ce983"
+  },
+  "docs/native-check.json": {
+    "bytes": 2198,
+    "sha256": "717b0d7e126c1027f7dc26cf7666bf83487d5975093bccd75daf1a868e1c3e48"
+  },
+  "docs/svg-check.json": {
+    "bytes": 635,
+    "sha256": "e02118bb2126d76785fe26df05dd4b01bd4449cef46d28f22ca8a739fa455749"
+  },
+  "hardware/layers/B_Cu.png": {
+    "bytes": 160038,
+    "sha256": "f97e3b469fcdfb12c90723863c848c2db8b51c2313e478c196c81d322a5bb0ba"
+  },
+  "hardware/layers/B_Cu.svg": {
+    "bytes": 464764,
+    "sha256": "dd6ffb41d6a7ed5bf45bc0b40411068ae1759385ea81140498497d21130e60e9"
+  },
+  "hardware/layers/B_Mask.png": {
+    "bytes": 160038,
+    "sha256": "f97e3b469fcdfb12c90723863c848c2db8b51c2313e478c196c81d322a5bb0ba"
+  },
+  "hardware/layers/B_Mask.svg": {
+    "bytes": 464764,
+    "sha256": "dd6ffb41d6a7ed5bf45bc0b40411068ae1759385ea81140498497d21130e60e9"
+  },
+  "hardware/layers/B_Silkscreen.png": {
+    "bytes": 78965,
+    "sha256": "ce479fc90d6b7392d7ef875fe77a110f081d63f5654ee00c174a2c10a92014ff"
+  },
+  "hardware/layers/B_Silkscreen.svg": {
+    "bytes": 112350,
+    "sha256": "9ba1baf941e31cd6381eac51754cd905a455f405de10e2ad761c5f178f6a7d6c"
+  },
+  "hardware/layers/F_Cu.png": {
+    "bytes": 66046,
+    "sha256": "0738656d27e756567763936a5c0a83fbb565d4d6a0790538f81b96e54ad19d97"
+  },
+  "hardware/layers/F_Cu.svg": {
+    "bytes": 322196,
+    "sha256": "ebaa120694d362a56cb5d144db9110e8738ccb4b28b715ef17a813b1cca569ad"
+  },
+  "hardware/layers/F_Mask.png": {
+    "bytes": 66046,
+    "sha256": "0738656d27e756567763936a5c0a83fbb565d4d6a0790538f81b96e54ad19d97"
+  },
+  "hardware/layers/F_Mask.svg": {
+    "bytes": 322196,
+    "sha256": "ebaa120694d362a56cb5d144db9110e8738ccb4b28b715ef17a813b1cca569ad"
+  },
+  "hardware/layers/F_Silkscreen.png": {
+    "bytes": 72491,
+    "sha256": "b68f59fb12110b57dcea653dea3115ab404e9ab2bc4b68c9da79d1f707fa7748"
+  },
+  "hardware/layers/F_Silkscreen.svg": {
+    "bytes": 368193,
+    "sha256": "fb98398f448c5a81b694494d586a5fcfe411f0c2544265560befdf1a97c52caf"
+  },
+  "hardware/mechanical/board-outline.dxf": {
+    "bytes": 1019,
+    "sha256": "93fb0529d8f37e72249df6a30f16df8e320041c65b65503174f9d71c5947e9b0"
+  },
+  "hardware/mechanical/solid-board-mask.png": {
+    "bytes": 20314,
+    "sha256": "87a1d164d4ad4671875eec289d398838d8d20f0b475cf332a55cb02fa73f59f8"
+  },
+  "hardware/project/kurisu-enig.epro": {
+    "bytes": 998475,
+    "sha256": "d262c9c9808d0b0ed1aff295942bd6cf911dc71c2d7b7141dae5309efcc06982"
+  },
+  "images/back.png": {
+    "bytes": 252384,
+    "sha256": "01dcfb62a2511c89a8eafdbb6e2ca56e8375bade149e67a01b5fe590840a7034"
+  },
+  "images/front-and-back.png": {
+    "bytes": 945689,
+    "sha256": "4aff46948529e43ab304929474d8d1996b13e513bd200e64e300c391d33ff4a3"
+  },
+  "images/front.png": {
+    "bytes": 679884,
+    "sha256": "f07f015b92505115f55f895dbf4357e9c7491acecbbcaa4da1053175d21c914d"
+  },
+  "README.md": {
+    "bytes": 3074,
+    "sha256": "919ac01881f51d1675eccc6738210fc972a139300a885f8125b9cfbe8283a948"
+  },
+  "tools/mask_svg.py": {
+    "bytes": 3240,
+    "sha256": "45d37e48e09b576e44b976150a4f3deffea5cd8ed4430613ec3a76de6f89cdfe"
+  },
+  "tools/pcb_art.py": {
+    "bytes": 14047,
+    "sha256": "a9df84f215c26d8765e0c861965e26a3f7bd2acd6df5cbeddf4687477c1df402"
+  },
+  "tools/README.md": {
+    "bytes": 1212,
+    "sha256": "a82d9a0ed86cd75532359bb733331af7de3e08b4c7fe12e5e1016a5861bdfd09"
+  },
+  "tools/requirements.txt": {
+    "bytes": 30,
+    "sha256": "928b4a9fbb1bfc11372d211a0afd57602edf34b1f2584a526b49aea87fb8f9c3"
+  },
+  "tools/verify_svg.cjs": {
+    "bytes": 2292,
+    "sha256": "0b3fd1889198dca3c43ca3913301b52c68c27e6a15bc7a7c019e1290099d3388"
+  }
+}
