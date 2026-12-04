@@ -175,6 +175,10 @@
     "bytes": 202844,
     "sha256": "3d4a503dcc4931417313c9dcdca25ec130fe3b3e8793df250189c33ede25f513"
   },
+  "hardware/v1.2-decorative/project/kurisu-enig-v1.2.epro2": {
+    "bytes": 591037,
+    "sha256": "f8f09323ecd8f75c14e37509ded4a7cb2ae42e1818080eed56f0a4d9393ff1ad"
+  },
   "hardware/v1.2-decorative/pth-pads-mask.png": {
     "bytes": 24952,
     "sha256": "90a599eb1afc06cabc4579970d87b308e45b3e243321cf1315c1cdaf371ab642"
@@ -283,6 +287,10 @@
     "bytes": 408382,
     "sha256": "538e290e114053a8d4faf837edd873bb22d353decbdefa75095097556ed3a78d"
   },
+  "hardware/v2.0-nfc-led/project/kurisu-nfc-v2.0.epro2": {
+    "bytes": 592918,
+    "sha256": "caf51b6645d0129262cc2c45cf12e2ed97da5f96c39a94e8b45ff54c77a5c701"
+  },
   "hardware/v2.0-nfc-led/pth-pads-mask.png": {
     "bytes": 24952,
     "sha256": "90a599eb1afc06cabc4579970d87b308e45b3e243321cf1315c1cdaf371ab642"
@@ -302,6 +310,10 @@
   "README.md": {
     "bytes": 5017,
     "sha256": "d064072af1b53922ebbfad5dfb82996cbaf31bf18ffe503404f0edbe56e6d56d"
+  },
+  "tools/build_epro2.py": {
+    "bytes": 14399,
+    "sha256": "8d707e5f5850ebb6272ad961fd8376c250535e9695f3c3642e4085d70333df63"
   },
   "tools/build_pcb.py": {
     "bytes": 50788,
