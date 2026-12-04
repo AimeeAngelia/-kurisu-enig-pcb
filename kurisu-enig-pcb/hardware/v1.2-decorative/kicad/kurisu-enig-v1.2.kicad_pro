@@ -1,0 +1,21 @@
+{
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_copper_edge_clearance": 0.3,
+        "min_hole_clearance": 0.25,
+        "min_silk_clearance": 0.15,
+        "min_track_width": 0.127,
+        "min_via_annular_width": 0.13,
+        "min_via_diameter": 0.5
+      }
+    }
+  },
+  "meta": {
+    "filename": "kurisu-enig-v1.2.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "legacy_lib_dir": ""
+  }
+}

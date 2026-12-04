@@ -1,0 +1,92 @@
+{
+  "scope": "Morphological raster DFM preflight (approximate; verify final Gerber in factory DFM/EDA).",
+  "jlc_free_enig_20pct_pass": true,
+  "avg_enig_gold_pct_bbox": 16.28,
+  "max_side_enig_gold_pct_solid": 19.17,
+  "copper_balance_diff_pct": 5.04,
+  "translucent_fr4_window_mm2": 24.41,
+  "warnings": [
+    "front: 13.83 mm^2 of black mask bridge <= 0.12mm",
+    "back: 8.18 mm^2 of black mask bridge <= 0.12mm"
+  ],
+  "front": {
+    "enig_gold_pct_bbox": 18.5,
+    "enig_gold_pct_solid_board": 19.17,
+    "copper_coverage_pct_solid": 19.61,
+    "masked_copper_mm2": 21.41,
+    "fr4_opening_without_copper_mm2": 30.04,
+    "silk_opening_overlap_px": 0,
+    "silk_within_clearance_of_opening_px": 0,
+    "silk_within_clearance_threshold_mm": 0.15,
+    "thin_copper_pct": 3.54,
+    "thin_silk_pct": 43.33,
+    "narrow_mask_bridge_le_0_12mm_mm2": 13.83,
+    "narrow_mask_bridge_le_target_mm2": 75.63,
+    "mask_bridge_target_mm": 0.18,
+    "min_copper_edge_clearance_mm": 1.24,
+    "min_silk_edge_clearance_mm": 0.28
+  },
+  "back": {
+    "enig_gold_pct_bbox": 14.06,
+    "enig_gold_pct_solid_board": 14.57,
+    "copper_coverage_pct_solid": 14.57,
+    "masked_copper_mm2": 0.0,
+    "fr4_opening_without_copper_mm2": 34.03,
+    "silk_opening_overlap_px": 0,
+    "silk_within_clearance_of_opening_px": 0,
+    "silk_within_clearance_threshold_mm": 0.15,
+    "thin_copper_pct": 1.79,
+    "thin_silk_pct": 28.51,
+    "narrow_mask_bridge_le_0_12mm_mm2": 8.18,
+    "narrow_mask_bridge_le_target_mm2": 221.23,
+    "mask_bridge_target_mm": 0.18,
+    "min_copper_edge_clearance_mm": 0.34,
+    "min_silk_edge_clearance_mm": 2.2
+  },
+  "variant": "v1.2-decorative",
+  "code128_barcode": {
+    "text": "1.048596",
+    "codes": [
+      104,
+      17,
+      14,
+      99,
+      4,
+      85,
+      96,
+      21,
+      106
+    ],
+    "total_modules": 117,
+    "module_px": 9,
+    "used_height_px": 1053,
+    "inverted_white_box": true,
+    "verified_decode": "1.048596"
+  },
+  "svg_stats": {
+    "F_Cu": {
+      "contours": 533,
+      "vertices": 36790
+    },
+    "F_Mask": {
+      "contours": 528,
+      "vertices": 38012
+    },
+    "F_Silkscreen": {
+      "contours": 1157,
+      "vertices": 44648
+    },
+    "B_Cu": {
+      "contours": 280,
+      "vertices": 157530
+    },
+    "B_Mask": {
+      "contours": 297,
+      "vertices": 160102
+    },
+    "B_Silkscreen": {
+      "contours": 257,
+      "vertices": 12992
+    }
+  }
+}

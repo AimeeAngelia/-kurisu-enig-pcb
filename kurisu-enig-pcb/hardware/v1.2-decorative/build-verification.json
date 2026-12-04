@@ -1,0 +1,33 @@
+{
+  "variant": "v1.2-decorative",
+  "kicad_project": "hardware/v1.2-decorative/kicad/kurisu-enig-v1.2.kicad_pro",
+  "gerber_zip": "hardware/v1.2-decorative/gerber/Gerber_kurisu_v1.2_decorative.zip",
+  "gerber_raster_verification": {
+    "Gerber_TopLayer.GTL": {
+      "iou": 0.94,
+      "recall": 0.9963
+    },
+    "Gerber_TopSolderMaskLayer.GTS": {
+      "iou": 0.9414,
+      "recall": 0.9965
+    },
+    "Gerber_TopSilkscreenLayer.GTO": {
+      "iou": 0.8901,
+      "recall": 0.9651
+    },
+    "Gerber_BottomLayer.GBL": {
+      "iou": 0.9139,
+      "recall": 0.9668
+    },
+    "Gerber_BottomSolderMaskLayer.GBS": {
+      "iou": 0.9152,
+      "recall": 0.9683
+    },
+    "Gerber_BottomSilkscreenLayer.GBO": {
+      "iou": 0.8999,
+      "recall": 0.9854
+    }
+  },
+  "electrical_drc": null,
+  "nfc_coil_spec": null
+}
