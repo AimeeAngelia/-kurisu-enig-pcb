@@ -1,31 +1,35 @@
 {
-  ".gitattributes": {
-    "bytes": 162,
-    "sha256": "f12b3f20e0cdc47f875e760372737b68162bfcab3ce94b48fdb8981130710002"
-  },
-  ".gitignore": {
-    "bytes": 111,
-    "sha256": "d45363ec9ab20a46d916e8acf4bfe02f7e8fbebb58df7c85825a7c0a29d5a49f"
-  },
   "docs/fabrication.md": {
-    "bytes": 2097,
-    "sha256": "7bfcea7cc6b97039cba2f9cac5fd5cce8dbe6f35ff44ba20539091b06d68e9ee"
+    "bytes": 2852,
+    "sha256": "635fd6adad05aff5250aa05eec2258dedf0c6174e71c0bb6564d5e42b04a862d"
   },
   "docs/files.md": {
-    "bytes": 2337,
-    "sha256": "90ffc0aa460f1c17042ac6560d7f4b7c8ab64103123d7541ed417e110115f40d"
+    "bytes": 2981,
+    "sha256": "564159b9cad0ee045c749d49e2b38ab597403c631480a5704436432c45d2c6d7"
   },
   "docs/layer-check.json": {
     "bytes": 3419,
     "sha256": "ef41a81d2635773087efe931fb6d9a434779f9542bd109283ed39a66c92ce983"
   },
   "docs/native-check.json": {
-    "bytes": 2198,
-    "sha256": "717b0d7e126c1027f7dc26cf7666bf83487d5975093bccd75daf1a868e1c3e48"
+    "bytes": 2295,
+    "sha256": "25b0c8eb1679277410b87aa056c9d8c1c9304d09a006cdfe9d2465c04a725415"
+  },
+  "docs/nfc-led-assembly.md": {
+    "bytes": 4916,
+    "sha256": "0d3bef90093debe02832c7975a36f0306836bd92ab49ad9cafbad4bee04b3727"
   },
   "docs/svg-check.json": {
     "bytes": 635,
     "sha256": "e02118bb2126d76785fe26df05dd4b01bd4449cef46d28f22ca8a739fa455749"
+  },
+  "docs/v2.0-nfc-schematic.svg": {
+    "bytes": 5038,
+    "sha256": "ecbe517cea88731c787e3b85842c0d9b9d724d537f76a9edd9fc1f7ca381bdf1"
+  },
+  "hardware/gerber/Gerber_v1.1_2026-10-28.zip": {
+    "bytes": 537562,
+    "sha256": "ded91702e715f62279a8642aa3df223726fb21ebf227d33bbcdb754983c83c6a"
   },
   "hardware/layers/B_Cu.png": {
     "bytes": 160038,
@@ -87,6 +91,202 @@
     "bytes": 998475,
     "sha256": "d262c9c9808d0b0ed1aff295942bd6cf911dc71c2d7b7141dae5309efcc06982"
   },
+  "hardware/project/ProPrj_._2026-10-28.epro2": {
+    "bytes": 1014376,
+    "sha256": "2241d793b549d50bd146077b20d11080446842daa4c6c60f47016cc7ace503bd"
+  },
+  "hardware/v1.2-decorative/build-verification.json": {
+    "bytes": 849,
+    "sha256": "c0aca39cd2ceff0b038ca1398a315d564daedbf7cd8ab9221ae745ccf18e2803"
+  },
+  "hardware/v1.2-decorative/dfm-report.json": {
+    "bytes": 2504,
+    "sha256": "6376df7e4dcd4c5b46b4c6904afb802e78436a315cdaf4e86d248e35a7eb5950"
+  },
+  "hardware/v1.2-decorative/gerber/Gerber_kurisu_v1.2_decorative.zip": {
+    "bytes": 560484,
+    "sha256": "6d8b4a87f6e2e6580535853caeb14c7eae0920a935fed50511b5acb23843e31a"
+  },
+  "hardware/v1.2-decorative/kicad/kurisu-enig-v1.2.kicad_pcb": {
+    "bytes": 2765248,
+    "sha256": "5c0ead5d3e6ebb2ba898c4edce29f568d0a241c9920aecbb4ff6bce3d84cf60b"
+  },
+  "hardware/v1.2-decorative/kicad/kurisu-enig-v1.2.kicad_pro": {
+    "bytes": 444,
+    "sha256": "079bdf4fbb574035121487392b70542a87ee2f750f1035027009fdedfc061641"
+  },
+  "hardware/v1.2-decorative/layers/B_Cu.png": {
+    "bytes": 81810,
+    "sha256": "29bc54189d35d0e8c250420688900ed35d6bf1fa5040ecb3a7cc03e5806486a0"
+  },
+  "hardware/v1.2-decorative/layers/B_Cu.svg": {
+    "bytes": 1527278,
+    "sha256": "3251d0f85b63d4f4bdb40fd950ddd0fbd406012bd6713cd3fbe4c8b140313373"
+  },
+  "hardware/v1.2-decorative/layers/B_Mask.png": {
+    "bytes": 82346,
+    "sha256": "b2d0976a2e9d4b3044f82388609ab8d7fae9d639be0abbca28129ded63a2e839"
+  },
+  "hardware/v1.2-decorative/layers/B_Mask.svg": {
+    "bytes": 1550349,
+    "sha256": "dc770f6841736bbfa9f5de9e217f7a788570f3e8eb73e3d6d2e9d913de745061"
+  },
+  "hardware/v1.2-decorative/layers/B_Silkscreen.png": {
+    "bytes": 38876,
+    "sha256": "16f3bfbcd9f9c5922b84844e0386ee124948b7372742e4cc431053e80baf81f6"
+  },
+  "hardware/v1.2-decorative/layers/B_Silkscreen.svg": {
+    "bytes": 125751,
+    "sha256": "98404518a9468cbae6061b3ee27f415c872cb99656262ea1f3c3c0e2e25b8d16"
+  },
+  "hardware/v1.2-decorative/layers/F_Cu.png": {
+    "bytes": 73870,
+    "sha256": "d3b93d02951f9f9817b24508b4c707411c7c8d14a1a041a4cc64dadd857d3b5a"
+  },
+  "hardware/v1.2-decorative/layers/F_Cu.svg": {
+    "bytes": 358397,
+    "sha256": "735156b23211c16169b974719e1e2e6f74f9ac09904d1cb0ab01c37a25a1e16d"
+  },
+  "hardware/v1.2-decorative/layers/F_Mask.png": {
+    "bytes": 75751,
+    "sha256": "71080bda64ee5a6c266513d0b1eb2cebc3a72b895e8875eafb061544012ba1d7"
+  },
+  "hardware/v1.2-decorative/layers/F_Mask.svg": {
+    "bytes": 370896,
+    "sha256": "eefc9fbea974d02d63396b10eea23f2aaa54a65a21a283f5e1f74b11b6fbaf94"
+  },
+  "hardware/v1.2-decorative/layers/F_Silkscreen.png": {
+    "bytes": 82367,
+    "sha256": "641d6107d670753b55bd292dc7f12d05236f55d0384acc5c3e3d80e78ba0b5de"
+  },
+  "hardware/v1.2-decorative/layers/F_Silkscreen.svg": {
+    "bytes": 410875,
+    "sha256": "ce9c343eacb8df1fd5211db366c4afb2ad9b02ceca53233d1effaf2442c13665"
+  },
+  "hardware/v1.2-decorative/previews/back-daylight.png": {
+    "bytes": 156844,
+    "sha256": "69feb147e63e6a8a5898973f2090ecfb2d463da55804ebb1a6e637ebe7ce28ee"
+  },
+  "hardware/v1.2-decorative/previews/front-and-back.png": {
+    "bytes": 398336,
+    "sha256": "45011007d98e04ee3e3d96222e177057abdfa9ba053d73af17ef1b71d349bfb3"
+  },
+  "hardware/v1.2-decorative/previews/front-daylight.png": {
+    "bytes": 202844,
+    "sha256": "3d4a503dcc4931417313c9dcdca25ec130fe3b3e8793df250189c33ede25f513"
+  },
+  "hardware/v1.2-decorative/pth-pads-mask.png": {
+    "bytes": 24952,
+    "sha256": "90a599eb1afc06cabc4579970d87b308e45b3e243321cf1315c1cdaf371ab642"
+  },
+  "hardware/v2.0-nfc-led/build-verification.json": {
+    "bytes": 1537,
+    "sha256": "8b60cad189d6217b311ed05a441a3ae3dcd35e8b2c26f6eee3214470f579e27d"
+  },
+  "hardware/v2.0-nfc-led/dfm-report.json": {
+    "bytes": 2502,
+    "sha256": "b683c7d0820f6f44a4bd9916002a8f28ed64d9a99a68cb1bd74b2332227a780a"
+  },
+  "hardware/v2.0-nfc-led/gerber/Gerber_kurisu_v2.0_nfc_led.zip": {
+    "bytes": 560068,
+    "sha256": "8303e0bba2a1dd5a6b70210735a3ba849a862a261fdb653bb81d0f7d1e2d3043"
+  },
+  "hardware/v2.0-nfc-led/kicad/kurisu-nfc-v2.0.kicad_pcb": {
+    "bytes": 2926392,
+    "sha256": "3be77b41867dd355ae03b74b70d57de136862353940537a2335fad33ed941df5"
+  },
+  "hardware/v2.0-nfc-led/kicad/kurisu-nfc-v2.0.kicad_pro": {
+    "bytes": 443,
+    "sha256": "b7c7891946e49afa43a1636a7a4c31323d69b771ff793840402500249dc95441"
+  },
+  "hardware/v2.0-nfc-led/kicad/kurisu-nfc-v2.0.kicad_sch": {
+    "bytes": 11249,
+    "sha256": "0776e8a3adff4964c9c84a96d2fe6838f5829e7748724b5c5c0e32eeb43c2bd9"
+  },
+  "hardware/v2.0-nfc-led/layers/B_Cu.png": {
+    "bytes": 81834,
+    "sha256": "d7bded7608189a8b35a087a768965f4feeb0610ebbb4d8e2525dd368a8dced4d"
+  },
+  "hardware/v2.0-nfc-led/layers/B_Cu.svg": {
+    "bytes": 1527391,
+    "sha256": "4fcb9866c6112bc521c7e4a659f8004cd8c757d8f021dca604809a0994159410"
+  },
+  "hardware/v2.0-nfc-led/layers/B_Mask.png": {
+    "bytes": 82370,
+    "sha256": "4131b0725a49b049cc7b6f7c80084199394becaf2ff8aa6714113de969219682"
+  },
+  "hardware/v2.0-nfc-led/layers/B_Mask.svg": {
+    "bytes": 1550462,
+    "sha256": "51c0d271976620304b30ea303cfaa566185e83a1a0842d65dbab414a8862daa4"
+  },
+  "hardware/v2.0-nfc-led/layers/B_Silkscreen.png": {
+    "bytes": 38801,
+    "sha256": "a4b76504e91fb15500226604a304405079dfc00c829401f0f0b45e025e056494"
+  },
+  "hardware/v2.0-nfc-led/layers/B_Silkscreen.svg": {
+    "bytes": 124822,
+    "sha256": "7d380bb8cc0223304cef2a40b5b4b9bd9cc943af1349dbf19b78916c3242f586"
+  },
+  "hardware/v2.0-nfc-led/layers/F_Cu.png": {
+    "bytes": 72778,
+    "sha256": "92ead4ff08f341ee032051795bdaa4e8f787dabdd43bd2ef55086314044bc375"
+  },
+  "hardware/v2.0-nfc-led/layers/F_Cu.svg": {
+    "bytes": 349799,
+    "sha256": "8380265afc20e2dd54a8079fd5a51af1f1e6ff8082c89addc263dc15a18f7a00"
+  },
+  "hardware/v2.0-nfc-led/layers/F_Mask.png": {
+    "bytes": 74657,
+    "sha256": "f03c4e5e15cec16d22e7bb175d83ff391e21f64167271d800ce3657411d73e56"
+  },
+  "hardware/v2.0-nfc-led/layers/F_Mask.svg": {
+    "bytes": 362298,
+    "sha256": "054e8d15b9852ee3cd7a4b1e32ab321e789ec830ed2677b02d36af7cf379de50"
+  },
+  "hardware/v2.0-nfc-led/layers/F_Silkscreen.png": {
+    "bytes": 83528,
+    "sha256": "dd5fc409d067e4a17cfe2495dcebd784b4924fa70b62c38eae16bea73cf2c789"
+  },
+  "hardware/v2.0-nfc-led/layers/F_Silkscreen.svg": {
+    "bytes": 420668,
+    "sha256": "1ef584f9f6a9cb8fd6777fbb2ea6f98b20bbcf0f639284c54b955d38004897cc"
+  },
+  "hardware/v2.0-nfc-led/manufacturing/BOM_v2.0_nfc_led.csv": {
+    "bytes": 1192,
+    "sha256": "32879d1a1b753bc444885930fe8a481ff74c9cff9f5ebbb8f97425974eda6db0"
+  },
+  "hardware/v2.0-nfc-led/manufacturing/CPL_v2.0_nfc_led.csv": {
+    "bytes": 308,
+    "sha256": "42bfc2db8d81f28331a6073661ee707e2e8406ed048a334e45a9590e1154a6ca"
+  },
+  "hardware/v2.0-nfc-led/previews/back-daylight.png": {
+    "bytes": 156809,
+    "sha256": "ff2ac2f6da2cfe8c8ec9a6b2e4f571fc2063cc28b4aece639bbedcf99867f8ec"
+  },
+  "hardware/v2.0-nfc-led/previews/copper-routing-xray.png": {
+    "bytes": 199543,
+    "sha256": "d3af1c58008c4cfd42e97300eee3076fb3f081a0b3da8db7c8804e6bee015e94"
+  },
+  "hardware/v2.0-nfc-led/previews/front-and-back.png": {
+    "bytes": 398162,
+    "sha256": "4959e528d3e8356a2fb1efa47cc36d85a854678e9e4543ad8c65e488f4b5b92f"
+  },
+  "hardware/v2.0-nfc-led/previews/front-daylight.png": {
+    "bytes": 202836,
+    "sha256": "1e08be193183dca5125e378d98a8702a7d312c847368e782c1d9fd7e436665d1"
+  },
+  "hardware/v2.0-nfc-led/previews/front-nfc-backlit.png": {
+    "bytes": 202948,
+    "sha256": "1270d7594d4ba76ff8e261a8e34736f79ace53da04a3ad37d9aaa4044fb6e303"
+  },
+  "hardware/v2.0-nfc-led/previews/gerber-rendered-verification.png": {
+    "bytes": 408382,
+    "sha256": "538e290e114053a8d4faf837edd873bb22d353decbdefa75095097556ed3a78d"
+  },
+  "hardware/v2.0-nfc-led/pth-pads-mask.png": {
+    "bytes": 24952,
+    "sha256": "90a599eb1afc06cabc4579970d87b308e45b3e243321cf1315c1cdaf371ab642"
+  },
   "images/back.png": {
     "bytes": 252384,
     "sha256": "01dcfb62a2511c89a8eafdbb6e2ca56e8375bade149e67a01b5fe590840a7034"
@@ -100,27 +300,51 @@
     "sha256": "f07f015b92505115f55f895dbf4357e9c7491acecbbcaa4da1053175d21c914d"
   },
   "README.md": {
-    "bytes": 3074,
-    "sha256": "919ac01881f51d1675eccc6738210fc972a139300a885f8125b9cfbe8283a948"
+    "bytes": 5017,
+    "sha256": "d064072af1b53922ebbfad5dfb82996cbaf31bf18ffe503404f0edbe56e6d56d"
+  },
+  "tools/build_pcb.py": {
+    "bytes": 50788,
+    "sha256": "f4f2ed2641db9115329ee01506a9319d95b710636846b89baa64e4ef62f4ca3a"
+  },
+  "tools/code128.py": {
+    "bytes": 8291,
+    "sha256": "552b8734dd5b2c525ab7263c08dda13f2c5b4348d6e01a8ca2d871eac642d0e0"
   },
   "tools/mask_svg.py": {
-    "bytes": 3240,
-    "sha256": "45d37e48e09b576e44b976150a4f3deffea5cd8ed4430613ec3a76de6f89cdfe"
+    "bytes": 3301,
+    "sha256": "6b9dfbfce491af392015e16b3cdf8e455c477de2ca837cd7e206ff30972cd460"
+  },
+  "tools/nfc_coil.py": {
+    "bytes": 5666,
+    "sha256": "611bcdcf45a1a4211f3734fb97a33d1e2276832099f7893523a0b6512c9836a8"
   },
   "tools/pcb_art.py": {
-    "bytes": 14047,
-    "sha256": "a9df84f215c26d8765e0c861965e26a3f7bd2acd6df5cbeddf4687477c1df402"
+    "bytes": 25067,
+    "sha256": "5c54d18cdace71a0ec58b602465e53b7b8e53684314102b0f2d75fbca62da6a2"
+  },
+  "tools/pcb_geometry.py": {
+    "bytes": 21980,
+    "sha256": "99220caeae9cf9eea769b7cbe0a93d0d923971dc6b87a10b1e204f9c3c3114f2"
   },
   "tools/README.md": {
-    "bytes": 1212,
-    "sha256": "a82d9a0ed86cd75532359bb733331af7de3e08b4c7fe12e5e1016a5861bdfd09"
+    "bytes": 2277,
+    "sha256": "142653000234bf97f972f82332e26ee62fe1190e1a25eefd0b3d851c038efda2"
+  },
+  "tools/refine_artwork.py": {
+    "bytes": 20893,
+    "sha256": "ecef19710eae19f2c3896d1fd581d5abc525a33d3567594e40ce1cadedaa8a6c"
   },
   "tools/requirements.txt": {
-    "bytes": 30,
-    "sha256": "928b4a9fbb1bfc11372d211a0afd57602edf34b1f2584a526b49aea87fb8f9c3"
+    "bytes": 32,
+    "sha256": "a622c021a4e4e087f70a71fd20b7ecc2288ca64126af6883771d8b22c1fe4218"
+  },
+  "tools/test_pcb_art.py": {
+    "bytes": 6696,
+    "sha256": "3336154170d85ba2dc26f105918c72d5e9c6bf21b6c356b1b9a9770556d0aaee"
   },
   "tools/verify_svg.cjs": {
-    "bytes": 2292,
-    "sha256": "0b3fd1889198dca3c43ca3913301b52c68c27e6a15bc7a7c019e1290099d3388"
+    "bytes": 2322,
+    "sha256": "c9339b2b83c0c06f654b8a0b48ac090e0784bdaf65d23eec457d1a111777ad04"
   }
 }

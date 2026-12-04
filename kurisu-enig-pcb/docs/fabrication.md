@@ -1,39 +1,36 @@
 # 复刻与打板参数
 
-## 推荐参数
+## 1. 推荐通用参数（v1.1 / v1.2 / v2.0 均适用）
 
 | 项目 | 建议 |
 |---|---|
-| 板材 | FR-4 |
-| 铜层数 | 2 层 |
-| 板厚 | 1.6 mm |
-| 外层铜厚 | 1 oz |
-| 阻焊颜色 | 黑色，按下单页可选项选择 |
-| 字符 | 白色普通/标准丝印 |
-| 表面处理 | 沉金 |
+| 板材 / 铜层数 | FR-4 / **2 层** |
+| 尺寸 | 按板框自动识别，约 `49.87 × 99.87 mm`（满足嘉立创 `10×10 cm` 免费券） |
+| 板厚 / 外层铜厚 | `1.6 mm` / `1 oz` |
+| 阻焊颜色 / 字符 | 黑色阻焊 / 白色丝印（预算允许时可选高精度丝印，小字和条码更锐利） |
+| 表面处理 | **沉金（ENIG）**（v1.2 / v2.0 双面沉金占比均 `< 19.2%`、均值 `~16.3%`，满足嘉立创 ≤20% 沉金免费券要求） |
+| 过孔覆盖 | 过孔盖油（Tented，v2.0 必须选盖油以隐藏走线与过孔） |
 | 出货方式 | 单片 |
-| SMT、钢网 | 本版无器件，不需要 |
+| 加客编方式 | v1.2 / v2.0 选「**指定位置加客编**」（背面底边已预埋 `JLCJLCJLCJLC`）；v1.1 需手动在背面底部放置客编 |
+| SMT / 钢网 | v1.1 / v1.2 不需要；v2.0 见 [`nfc-led-assembly.md`](nfc-led-assembly.md) |
 
-尺寸按工程板框识别，约 49.87×99.87 mm。油墨深浅、金厚、价格及交期以工厂实际选项为准；编辑器中红/蓝/黄的图层颜色不是实物配色。
+## 2. 不同版本的下单路线
 
-## 工程检查顺序
+### 路线 A：嘉立创 EDA 专业版一键下单（使用 EDA 免费沉金券）
+- **原版 v1.1**：直接导入 [`hardware/project/ProPrj_._2026-10-28.epro2`](../hardware/project/ProPrj_._2026-10-28.epro2) → 3D 预览确认 → 领「PCB 沉金免费券」（注意**不是**沉金+SMT 券）→ 右上角一键下单。
+- **精修 v1.2 / NFC 发光 v2.0**：打开嘉立创 EDA 专业版 → `文件 → 导入 → KiCad`，导入 `hardware/v1.2-decorative/kicad/` 或 `hardware/v2.0-nfc-led/kicad/` 下的 `.kicad_pro` / `.kicad_pcb`（及 `.kicad_sch`）→ 3D 预览与 DRC 确认 → 一键下单。
 
-1. 导入 `hardware/project/kurisu-enig.epro`。
-2. 用 3D 查看同一块板的正反面：文字方向正确，两个圆孔和长圆槽真正贯通。
-3. 在“设计 → 检查DRC”查看错误及规则配置，逐项核对制造间距。艺术板也需要检查细线、露铜、丝印与板边/槽边。
-4. 通过“导出 → PCB制板文件（Gerber）”导出，再在 Gerber 查看器或嘉立创 DFM 中检查各层。不要仅根据配色预览判断制造输出。
-5. 确认生产稿中的人物、日文、小字、开窗和孔槽后再生产。
+### 路线 B：直接上传 Gerber ZIP（最快捷，适用于通用券或任意板厂）
+- v1.1 基线：[`hardware/gerber/Gerber_v1.1_2026-10-28.zip`](../hardware/gerber/Gerber_v1.1_2026-10-28.zip)
+- v1.2 纯装饰精修版：[`hardware/v1.2-decorative/gerber/Gerber_kurisu_v1.2_decorative.zip`](../hardware/v1.2-decorative/gerber/Gerber_kurisu_v1.2_decorative.zip)
+- v2.0 无源 NFC + 暖橙背光版：[`hardware/v2.0-nfc-led/gerber/Gerber_kurisu_v2.0_nfc_led.zip`](../hardware/v2.0-nfc-led/gerber/Gerber_kurisu_v2.0_nfc_led.zip)
 
-两圆孔中心采用共同顶视 CAD 坐标 (3.924,-3.810)、(45.834,-3.810) mm，直径均为 3.56 mm。长圆槽左上角 (12.827,-2.499) mm，宽24.13、高2.832 mm，圆端半径1.416 mm。
+下单前务必在嘉立创下单助手 / DFM 预览中核对：
+1. 正反面文字阅读方向正确；
+2. 顶部两颗 `3.56 mm` 圆孔（v1.2/v2.0 为 PTH 沉金孔，v1.1 为 NPTH 孔）与 `24.13 × 2.832 mm` 挂绳长圆槽正确贯通；
+3. v2.0 底部隐形 NFC 天线与 `VOUT`/`GND` 走线均被黑油完全覆盖（`GTS`/`GBS` 无开窗），背面焊盘与正面 `1.048596` 透光窗开窗无误。
 
-装饰环不是真正孔边；用 DXF 重建时应区分闭合板框与挖槽类型，避免照装饰环重新描孔。实体板mask只供图稿检查，也不能替代钻孔/外形生产文件。
+## 3. 关键机械尺寸
 
-## 官方参考
-
-- [嘉立创 EDA 工程导入](https://prodocs.lceda.cn/cn/import-export/import-easyeda-pro/)
-- [板框及 DXF 孔槽类型](https://prodocs.lceda.cn/cn/pcb/place-board-outline/)
-- [3D预览](https://prodocs.lceda.cn/cn/pcb/view-preview-3d/)
-- [Gerber 导出与检查](https://prodocs.lceda.cn/cn/pcb/export-pcb-fabrication-file-gerber/index.html)
-- [嘉立创工艺能力](https://www.jlc.com/portal/vtechnology.html)
-
-规则会随厂家、工艺和版本变化，复刻时重新确认。仓库提供工程素材，不保证未经检查的文件可以直接投产。
+- 两圆孔中心（顶视 CAD 坐标）：`(3.924, -3.810)`、`(45.834, -3.810)` mm，钻孔直径 `3.56 mm`（v1.2 / v2.0 为 PTH 沉金焊盘外径 `4.66 mm`）。
+- 长圆槽：左上角 `(12.827, -2.499)` mm，宽 `24.13 mm`、高 `2.832 mm`，端圆半径 `1.416 mm`。

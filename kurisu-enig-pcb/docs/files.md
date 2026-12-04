@@ -1,44 +1,46 @@
-# 文件与版本
+# 文件与版本结构
 
 ```text
-hardware/
-  project/kurisu-enig.epro     2026-09-16 嘉立创EDA专业版工程
-  layers/                    最新正反面 PNG / SVG 分层
-  mechanical/                板框与孔槽DXF、实体板mask
-images/                      配色合成预览
-docs/                        复刻说明与离线检查记录
-tools/                       可选图层处理工具
+kurisu-enig-pcb/
+  hardware/
+    project/
+      ProPrj_._2026-10-28.epro2     v1.1 同步自上游 Release 的最新嘉立创 EDA 专业版工程
+      kurisu-enig.epro              v1.0 归档工程 (2026-09-16)
+    gerber/
+      Gerber_v1.1_2026-10-28.zip    v1.1 同步自上游 Release 的制板文件
+    layers/                         v1.0/v1.1 原始 6 层 PNG / SVG 基准素材
+    mechanical/                     板框与孔槽 DXF、实体板 mask
+    v1.2-decorative/                v1.2 全面精修纯装饰版 (2层沉金免费券兼容)
+      layers/                       精修后 6 层 PNG / SVG
+      kicad/                        KiCad 8 工程 (.kicad_pro / .kicad_pcb)
+      gerber/                       独立回渲校验通过的 RS-274X Gerber + PTH 钻孔 ZIP
+      previews/                     自然光正反面合成预览
+      dfm-report.json               形态学 DFM 预检报告
+      build-verification.json       Gerber 回渲保真验证报告
+    v2.0-nfc-led/                   v2.0 隐形天线无源 NFC + 0402 暖橙背光版 (2层沉金免费券兼容)
+      layers/                       v2.0 6 层 PNG / SVG（含底部净空与外框防涡流微缝）
+      kicad/                        KiCad 8 完整工程 (.kicad_pro / .kicad_sch / .kicad_pcb)
+      gerber/                       含底部钢网(GBP)与过孔/PTH钻孔的完整 Gerber ZIP
+      manufacturing/                JLCPCB/LCSC 核验 BOM & CPL 贴片坐标 CSV
+      previews/                     自然光预览、暖橙背光模拟、布线 X 光图、Gerber 独立回渲图
+      dfm-report.json               形态学 DFM 预检报告
+      build-verification.json       Gerber 回渲 + 电气网络防短路 DRC + NFC 线圈谐振报告
+  docs/
+    fabrication.md                  打板参数与下单指南
+    nfc-led-assembly.md             v2.0 无源 NFC + 0402 暖橙 LED 电路与焊接指南
+    v2.0-nfc-schematic.svg          v2.0 矢量原理图
+    files.md                        本文件说明
+  tools/                            DFM 预检、精修管线、Code128、NFC 线圈计算、KiCad/Gerber 生成与单元测试
+  CHECKSUMS.json                    全仓库文件 SHA-256 校验清单
 ```
 
-## 六个图层
+## 六个基础图层的物理语义
 
-| 文件前缀 | 嘉立创 EDA 图层 | 含义 |
+| 文件前缀 | KiCad / EDA 图层 | 含义 |
 |---|---|---|
-| F_Cu | 1 顶层 | 正面铜 |
-| F_Mask | 5 顶层阻焊层 | 正面阻焊开窗 |
-| F_Silkscreen | 3 顶层丝印层 | 正面普通丝印 |
-| B_Cu | 2 底层 | 背面铜 |
-| B_Mask | 6 底层阻焊层 | 背面阻焊开窗 |
-| B_Silkscreen | 4 底层丝印层 | 背面普通丝印 |
-
-所有 PNG 共用 2494×4994 像素的全板画布，SVG 声明尺寸为 49.87×99.87 mm。黑色为该层有效图形，白色/透明为背景。
-
-正面日文标题已加入 F_Cu 和 F_Mask，同时从 F_Silkscreen 移除。铜与各自的开窗文件内容一致。
-
-背面生产层存放在共同顶视板坐标中，因此直接打开图层时部分文字看起来是镜像；`images/back.png` 则是从背面阅读的预览。生产层与可读预览不能互相替代。
-
-## 导入与配准
-
-优先导入完整工程，保留它已经设置的图层、尺寸和镜像。不要在工程外另行统一翻转全部底层文件。
-
-手工导入 PNG 时，EDA 可能自动裁白边，每层的包围盒和起点因此不同。`layer-check.json` 中给的是图像几何包围盒，不是适用于所有 EDA 版本的属性坐标。导入后应在同一板框中检查实际叠合。
-
-本次 SVG 从最终 PNG 的像素边界导出，没有删除小岛或孔；EDA 对图片再次描摹后可能存在细微差异，完整工程中的轮廓与 PNG 素材不是逐字节相同的对象。
-
-## 检查范围
-
-- 铜/开窗配对一致，PNG 分层无重叠像素或板外/孔内图案。
-- 最新工程包含一个板框及三个孔槽对象，图片轮廓与最新分层进行了离线对应检查。
-- 未在本次发布整理过程中运行原生 3D、DRC 或最终 Gerber/DFM。
-
-最终打样应以从该工程实际导出并检查过的 Gerber 为准。若后续上传 Gerber，请同时注明源工程版本和制造参数，不使用来源不明的旧导出包。
+| `F_Cu` | `F.Cu` / 1 顶层 | 正面铜（开窗处呈沉金，不开窗处为黑油下隐形走线/天线） |
+| `F_Mask` | `F.Mask` / 5 顶层阻焊 | 正面阻焊开窗（有铜=沉金，无铜且背面同步开窗=半透明 FR-4 透光窗） |
+| `F_Silkscreen` | `F.SilkS` / 3 顶层丝印 | 正面白色丝印 |
+| `B_Cu` | `B.Cu` / 2 底层 | 背面铜（共同顶视坐标） |
+| `B_Mask` | `B.Mask` / 6 底层阻焊 | 背面阻焊开窗（共同顶视坐标） |
+| `B_Silkscreen` | `B.SilkS` / 4 底层丝印 | 背面白色丝印（共同顶视坐标，预览时水平镜像为正常阅读方向） |
