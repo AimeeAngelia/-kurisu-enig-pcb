@@ -73,6 +73,166 @@ def neighbors(a):
     return out
 
 
+def dilate_r(mask, r):
+    """Fast separable box/octagonal binary dilation of radius r pixels (pure NumPy)."""
+    if r <= 0:
+        return mask.copy()
+    m = mask.copy()
+    for _ in range(r):
+        m2 = m.copy()
+        m2[1:] |= m[:-1]
+        m2[:-1] |= m[1:]
+        m = m2
+    for _ in range(r):
+        m2 = m.copy()
+        m2[:, 1:] |= m[:, :-1]
+        m2[:, :-1] |= m[:, 1:]
+        m = m2
+    return m
+
+
+def erode_r(mask, r):
+    """Fast binary erosion of radius r pixels (pure NumPy)."""
+    if r <= 0:
+        return mask.copy()
+    return ~dilate_r(~mask, r)
+
+
+def min_clearance_px(source_mask, target_mask, max_r=250):
+    """Return smallest Chebyshev pixel radius r in [0..max_r] where dilate_r(source, r) intersects target."""
+    if not source_mask.any() or not target_mask.any():
+        return None
+    if np.any(source_mask & target_mask):
+        return 0
+    lo, hi = 1, max_r
+    if not np.any(dilate_r(source_mask, hi) & target_mask):
+        return None
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if np.any(dilate_r(source_mask, mid) & target_mask):
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo
+
+
+def dfm_side_metrics(copper, opening, silk, board, width_mm, height_mm,
+                     min_cu_mm=0.127, min_silk_mm=0.153, min_bridge_mm=0.18,
+                     min_silk_open_mm=0.15, edge_ignore_mask=None):
+    """Compute quantitative morphological DFM metrics for one side of the PCB."""
+    same_grid(copper, opening, silk, board, edge_ignore_mask)
+    h, w = copper.shape
+    px_mm = (width_mm / w + height_mm / h) / 2.0
+    px_area = (width_mm / w) * (height_mm / h)
+
+    exposed = copper & opening
+    masked_cu = copper & ~opening
+    fr4_open = opening & ~copper
+    overlap = opening & silk
+
+    def thin_fraction(m, min_mm):
+        tot = int(m.sum())
+        if tot == 0:
+            return 0.0
+        # Width < min_mm roughly corresponds to vanishing under opening of radius r = floor(min_mm / (2 * px_mm))
+        r = max(1, int(round(min_mm / (2.0 * px_mm))))
+        opened = dilate_r(erode_r(m, r), r)
+        return float((m & ~opened).sum() / tot)
+
+    # Solder mask bridge width between exposed-gold / mask-open regions
+    r_bridge_crit = max(1, int(round(0.12 / (2.0 * px_mm))))
+    r_bridge_warn = max(1, int(round(min_bridge_mm / (2.0 * px_mm))))
+    b_mask_domain = board if board is not None else np.ones_like(opening)
+    closed_crit = erode_r(dilate_r(opening, r_bridge_crit), r_bridge_crit)
+    closed_warn = erode_r(dilate_r(opening, r_bridge_warn), r_bridge_warn)
+    narrow_crit_px = int((closed_crit & ~opening & b_mask_domain).sum())
+    narrow_warn_px = int((closed_warn & ~opening & b_mask_domain).sum())
+
+    # Silkscreen proximity to mask opening
+    r_silk_open = max(1, int(round(min_silk_open_mm / px_mm)))
+    silk_near_open_px = int((dilate_r(opening, r_silk_open) & silk).sum())
+
+    # Edge / cutout clearance (also treat outer canvas perimeter as board boundary)
+    cu_edge_mm = None
+    silk_edge_mm = None
+    if board is not None:
+        padded_non_board = np.ones((h + 2, w + 2), dtype=bool)
+        padded_non_board[1:-1, 1:-1] = ~board
+        cu_pad = np.zeros((h + 2, w + 2), dtype=bool)
+        cu_pad[1:-1, 1:-1] = copper & ~edge_ignore_mask if edge_ignore_mask is not None else copper
+        silk_pad = np.zeros((h + 2, w + 2), dtype=bool)
+        silk_pad[1:-1, 1:-1] = silk & ~edge_ignore_mask if edge_ignore_mask is not None else silk
+        cu_r = min_clearance_px(padded_non_board, cu_pad, max_r=150)
+        silk_r = min_clearance_px(padded_non_board, silk_pad, max_r=150)
+        cu_edge_mm = None if cu_r is None else round(cu_r * px_mm, 3)
+        silk_edge_mm = None if silk_r is None else round(silk_r * px_mm, 3)
+
+    bbox_area_px = h * w
+    solid_px = int(board.sum()) if board is not None else bbox_area_px
+    exposed_solid_px = int((exposed & b_mask_domain).sum())
+    return {
+        'enig_gold_pct_bbox': round(float(exposed.sum() / bbox_area_px * 100.0), 2),
+        'enig_gold_pct_solid_board': round(float(exposed_solid_px / max(1, solid_px) * 100.0), 2),
+        'copper_coverage_pct_solid': round(float((copper & b_mask_domain).sum() / max(1, solid_px) * 100.0), 2),
+        'masked_copper_mm2': round(float(masked_cu.sum() * px_area), 2),
+        'fr4_opening_without_copper_mm2': round(float(fr4_open.sum() * px_area), 2),
+        'silk_opening_overlap_px': int(overlap.sum()),
+        'silk_within_clearance_of_opening_px': silk_near_open_px,
+        'silk_within_clearance_threshold_mm': min_silk_open_mm,
+        'thin_copper_pct': round(thin_fraction(copper, min_cu_mm) * 100.0, 2),
+        'thin_silk_pct': round(thin_fraction(silk, min_silk_mm) * 100.0, 2),
+        'narrow_mask_bridge_le_0_12mm_mm2': round(narrow_crit_px * px_area, 2),
+        'narrow_mask_bridge_le_target_mm2': round(narrow_warn_px * px_area, 2),
+        'mask_bridge_target_mm': min_bridge_mm,
+        'min_copper_edge_clearance_mm': cu_edge_mm,
+        'min_silk_edge_clearance_mm': silk_edge_mm,
+    }
+
+
+def dfm_board_audit(f_cu, f_open, f_silk, b_cu, b_open, b_silk, board, width_mm, height_mm,
+                    max_gold_pct=20.0, min_cu_mm=0.127, min_silk_mm=0.153,
+                    min_bridge_mm=0.18, min_silk_open_mm=0.15, min_cu_edge_mm=0.30,
+                    edge_ignore_mask=None):
+    """Board-level DFM preflight check across both sides (includes JLCPCB 20% ENIG rule)."""
+    same_grid(f_cu, f_open, f_silk, b_cu, b_open, b_silk, board, edge_ignore_mask)
+    px_area = (width_mm / f_cu.shape[1]) * (height_mm / f_cu.shape[0])
+    front = dfm_side_metrics(f_cu, f_open, f_silk, board, width_mm, height_mm,
+                             min_cu_mm, min_silk_mm, min_bridge_mm, min_silk_open_mm, edge_ignore_mask)
+    back = dfm_side_metrics(b_cu, b_open, b_silk, board, width_mm, height_mm,
+                            min_cu_mm, min_silk_mm, min_bridge_mm, min_silk_open_mm, edge_ignore_mask)
+    translucent = (f_open & ~f_cu) & (b_open & ~b_cu)
+    if board is not None:
+        translucent &= board
+    avg_gold_bbox = round((front['enig_gold_pct_bbox'] + back['enig_gold_pct_bbox']) / 2.0, 2)
+    max_gold_solid = round(max(front['enig_gold_pct_solid_board'], back['enig_gold_pct_solid_board']), 2)
+    cu_balance_diff = round(abs(front['copper_coverage_pct_solid'] - back['copper_coverage_pct_solid']), 2)
+
+    warnings = []
+    if max_gold_solid > max_gold_pct:
+        warnings.append(f'ENIG gold area ({max_gold_solid}%) exceeds {max_gold_pct}% JLCPCB free-coupon threshold')
+    for side_name, m in [('front', front), ('back', back)]:
+        if m['silk_opening_overlap_px'] > 0:
+            warnings.append(f'{side_name}: {m["silk_opening_overlap_px"]} silk px overlap mask opening')
+        if m['silk_within_clearance_of_opening_px'] > 0:
+            warnings.append(f'{side_name}: {m["silk_within_clearance_of_opening_px"]} silk px within {min_silk_open_mm}mm of mask opening')
+        if m['min_copper_edge_clearance_mm'] is not None and m['min_copper_edge_clearance_mm'] < min_cu_edge_mm:
+            warnings.append(f'{side_name}: copper edge clearance {m["min_copper_edge_clearance_mm"]}mm < {min_cu_edge_mm}mm')
+        if m['narrow_mask_bridge_le_0_12mm_mm2'] > 5.0:
+            warnings.append(f'{side_name}: {m["narrow_mask_bridge_le_0_12mm_mm2"]} mm^2 of black mask bridge <= 0.12mm')
+
+    return {
+        'scope': 'Morphological raster DFM preflight (approximate; verify final Gerber in factory DFM/EDA).',
+        'jlc_free_enig_20pct_pass': bool(max_gold_solid <= max_gold_pct and avg_gold_bbox <= max_gold_pct),
+        'avg_enig_gold_pct_bbox': avg_gold_bbox,
+        'max_side_enig_gold_pct_solid': max_gold_solid,
+        'copper_balance_diff_pct': cu_balance_diff,
+        'translucent_fr4_window_mm2': round(float(translucent.sum() * px_area), 2),
+        'warnings': warnings,
+        'front': front,
+        'back': back,
+    }
+
+
 def audit(copper, opening, silk, board, width_mm, height_mm, require_equal=False):
     same_grid(copper, opening, silk, board)
     exposed = copper & opening
@@ -171,9 +331,27 @@ def main():
     p = sub.add_parser('compare')
     for n in ['before-copper', 'before-silk', 'after-copper', 'after-silk']: p.add_argument('--' + n, required=True)
     p.add_argument('--allowed'); p.add_argument('--protected'); p.add_argument('--output', required=True)
+    p = sub.add_parser('dfm', help='Morphological DFM preflight audit for both PCB sides (includes JLCPCB 20% ENIG check)')
+    for n in ['front-copper', 'front-opening', 'front-silk', 'back-copper', 'back-opening', 'back-silk']:
+        p.add_argument('--' + n, required=True)
+    p.add_argument('--board')
+    p.add_argument('--edge-ignore-mask', help='Optional binary mask of intentional PTH pads to exclude from edge clearance')
+    p.add_argument('--width-mm', type=positive, required=True)
+    p.add_argument('--height-mm', type=positive, required=True)
+    p.add_argument('--max-gold-pct', type=positive, default=20.0)
+    p.add_argument('--min-cu-mm', type=positive, default=0.127)
+    p.add_argument('--min-silk-mm', type=positive, default=0.153)
+    p.add_argument('--min-bridge-mm', type=positive, default=0.18)
+    p.add_argument('--min-silk-open-mm', type=positive, default=0.15)
+    p.add_argument('--min-cu-edge-mm', type=positive, default=0.30)
+    p.add_argument('--output', required=True)
     p = sub.add_parser('preview', help='Engineering palette composite; never a manufacturing layer')
     for n in ['copper', 'opening', 'silk', 'board', 'output']: p.add_argument('--' + n, required=True)
+    p.add_argument('--other-copper', help='Optional opposite-side copper mask for translucent FR-4 detection')
+    p.add_argument('--other-opening', help='Optional opposite-side mask opening for translucent FR-4 detection')
     p.add_argument('--board-color', default='#111410'); p.add_argument('--gold-color', default='#d8b86e'); p.add_argument('--silk-color', default='#ffffff')
+    p.add_argument('--masked-copper-color', default='#1c211b', help='Subtle relief tone for black-masked copper without opening')
+    p.add_argument('--fr4-color', default='#4d462b', help='Bare FR-4 color (opening without copper); set warm orange for backlight simulation')
     p.add_argument('--back-readable', action='store_true', help='Mirror the complete preview, including holes; never alter production masks')
     p = sub.add_parser('pack'); p.add_argument('root'); p.add_argument('output')
     args = parser.parse_args()
@@ -213,11 +391,33 @@ def main():
                          load_mask(args.allowed) if args.allowed else None, load_mask(args.protected) if args.protected else None)
         write_json(args.output, result)
         if (result['changed_outside_allowed_pixels'] or 0) + (result['changed_protected_pixels'] or 0): print(json.dumps(result)); return 2
+    elif args.cmd == 'dfm':
+        result = dfm_board_audit(
+            load_mask(args.front_copper), load_mask(args.front_opening), load_mask(args.front_silk),
+            load_mask(args.back_copper), load_mask(args.back_opening), load_mask(args.back_silk),
+            load_mask(args.board) if args.board else None,
+            args.width_mm, args.height_mm,
+            max_gold_pct=args.max_gold_pct, min_cu_mm=args.min_cu_mm, min_silk_mm=args.min_silk_mm,
+            min_bridge_mm=args.min_bridge_mm, min_silk_open_mm=args.min_silk_open_mm,
+            min_cu_edge_mm=args.min_cu_edge_mm,
+            edge_ignore_mask=load_mask(args.edge_ignore_mask) if args.edge_ignore_mask else None,
+        )
+        write_json(args.output, result)
     elif args.cmd == 'preview':
         c, o, s, b = [load_mask(getattr(args, k)) for k in ['copper', 'opening', 'silk', 'board']]; same_grid(c, o, s, b)
+        oc = load_mask(args.other_copper) if args.other_copper else None
+        oo = load_mask(args.other_opening) if args.other_opening else None
+        same_grid(c, oc, oo)
         def color(value): return Image.new('RGB', (1, 1), value).getpixel((0, 0))
         rgb = np.full((*c.shape, 3), [230, 228, 222], dtype='uint8')
-        rgb[b] = color(args.board_color); rgb[c & o & b] = color(args.gold_color); rgb[s & b] = color(args.silk_color)
+        rgb[b] = color(args.board_color)
+        rgb[c & ~o & b] = color(args.masked_copper_color)
+        fr4_mask = o & ~c & b
+        if oc is not None and oo is not None:
+            fr4_mask = fr4_mask & oo & ~oc
+        rgb[fr4_mask] = color(args.fr4_color)
+        rgb[c & o & b] = color(args.gold_color)
+        rgb[s & b] = color(args.silk_color)
         if args.back_readable: rgb = rgb[:, ::-1]
         Image.fromarray(rgb).save(new_path(args.output)); result = {'preview': args.output, 'production_layer': False}
     else: result = pack(args.root, args.output)

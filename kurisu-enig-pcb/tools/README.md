@@ -1,26 +1,47 @@
-# 图层辅助工具
+# 图层、DFM 预检与 PCB 自动构建工具链
 
-这些工具处理本仓库的黑白分层，不生成或重新绘制人物。
-
-Python 3.10+，依赖安装到自己的虚拟环境：
+Python 3.10+，仅依赖 `numpy` 与 `Pillow`（零额外重依赖）：
 
 ```sh
 python -m pip install -r tools/requirements.txt
 ```
 
-在仓库根目录执行，例如：
+## 1. DFM 形态学预检与五色预览（`tools/pcb_art.py`）
+
+保留原有 `binarize` / `split` / `audit` / `transfer` / `compare` / `preview` / `pack` 全部命令，并新增：
+- **`dfm`**：双面形态学 DFM 预检，自动检查嘉立创 **≤ 20% 沉金面积红线**、铜/丝印细线比例、黑色阻焊桥窄缝面积（`≤ 0.12 mm` / `≤ 0.18 mm`）、丝印到开窗间距（`< 0.15 mm`）、铜/丝印到板边与孔槽距离、双面铜平衡率以及半透明 FR-4 透光窗面积。
+- **`preview` 增强**：支持区分黑油底、沉金、白丝印、黑油盖铜隐形走线、以及 FR-4 透光窗/暖橙背光效果。
 
 ```sh
-python tools/pcb_art.py audit --copper hardware/layers/F_Cu.png --opening hardware/layers/F_Mask.png --silk hardware/layers/F_Silkscreen.png --board hardware/mechanical/solid-board-mask.png --width-mm 49.87 --height-mm 99.87 --require-equal-opening --output work/front-check.json
-python tools/mask_svg.py hardware/layers/F_Cu.png work/F_Cu.svg --width-mm 49.87 --height-mm 99.87 --report work/svg-check.json
+python tools/pcb_art.py dfm \
+  --front-copper hardware/v1.2-decorative/layers/F_Cu.png \
+  --front-opening hardware/v1.2-decorative/layers/F_Mask.png \
+  --front-silk hardware/v1.2-decorative/layers/F_Silkscreen.png \
+  --back-copper hardware/v1.2-decorative/layers/B_Cu.png \
+  --back-opening hardware/v1.2-decorative/layers/B_Mask.png \
+  --back-silk hardware/v1.2-decorative/layers/B_Silkscreen.png \
+  --board hardware/mechanical/solid-board-mask.png \
+  --edge-ignore-mask hardware/v1.2-decorative/pth-pads-mask.png \
+  --width-mm 49.87 --height-mm 99.87 --output work/dfm-check.json
 ```
 
-检查输出包括包围盒、面积、重叠及板外像素；不包含完整线宽/间距 DRC。脚本拒绝覆盖已有输出，请使用新目录或版本名。
-
-`verify_svg.cjs` 为可选 Node.js + Sharp 校验工具：
+## 2. 一键复现精修图稿与双版本 PCB 工程
 
 ```sh
-node tools/verify_svg.cjs work/F_Cu.svg hardware/layers/F_Cu.png work/svg-roundtrip.json
+# 1) 从原始分层生成 v1.2-decorative 与 v2.0-nfc-led 精修图层、SVG、DFM 报告与预览图
+python tools/refine_artwork.py
+
+# 2) 生成两版 KiCad 8 工程、RS-274X Gerber+钻孔包、BOM/CPL、原理图 SVG 并执行独立回渲 + 全网络 DRC
+python tools/build_pcb.py
 ```
 
-它在源分辨率下检查 SVG 回渲像素，Sharp 必须已安装并可从模块路径找到；也可通过 `PCB_ART_SHARP_PATH` 指定现有安装。详情用各工具 `--help` 或查看文件开头说明。
+## 3. 专项模块与单元测试
+
+- `tools/nfc_coil.py`：13.56 MHz 平面矩形螺旋天线电感/谐振频率计算与走线生成。
+- `tools/code128.py`：ISO/IEC 15417 Code128-B/C 条形码编码、栅格化及自带解码自校验。
+- `tools/pcb_geometry.py`：等深轮廓提取、RS-274X `%LPD*%`/`%LPC*%` Gerber 生成、独立 Gerber 回渲验证与 KiCad 8 S-expression 输出。
+- 运行全部单元测试：
+
+```sh
+python -m unittest discover -v -s tools -p "test_*.py"
+```
