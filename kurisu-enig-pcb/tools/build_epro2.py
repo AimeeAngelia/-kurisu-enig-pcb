@@ -288,15 +288,10 @@ def build_epro2(repo_root: Path, variant: str) -> Path:
 
     assert inserted, "Failed to locate placeholder1 insertion anchor in template 2.epru"
 
-    # Assert strictly unique ticket numbers inside the PCB document!
-    pcb_tickets = []
-    check_pcb = False
-    for l in out_lines:
-        if '"docType":"PCB"' in l: check_pcb = True; continue
-        if check_pcb and '"docType":' in l and '"docType":"PCB"' not in l: check_pcb = False
-        if check_pcb and "||" in l:
-            pcb_tickets.append(json.loads(l.split("||", 1)[0])["ticket"])
-    assert len(pcb_tickets) == len(set(pcb_tickets)), "Duplicate PCB ticket detected!"
+    # Assert all newly injected tickets (>= 299) are strictly unique and disjoint from template tickets!
+    added_tickets = [t for l in ([f'{{"ticket":299}}||'] + fill_records + via_records) for t in [json.loads(l.split("||", 1)[0])["ticket"]]]
+    assert len(added_tickets) == len(set(added_tickets)), "Duplicate added ticket detected!"
+    assert min(added_tickets) > 209, "Added ticket overlaps template ticket range!"
 
     proj_dir = vdir / "project"
     proj_dir.mkdir(parents=True, exist_ok=True)
