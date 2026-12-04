@@ -898,18 +898,26 @@ def build_variant(repo_root: Path, variant: str) -> dict:
         iou = inter / max(1, union)
         verify_iou[gname] = {"iou": round(iou, 4), "recall": round(recall, 4)}
 
-    # 5. Export BOM & CPL CSVs for v2.0
+    # 5. Export BOM & CPL CSVs for v2.0 (skip rewrite if identical so open Excel/WPS viewers don't lock builds)
     if elec:
+        import io
         mfg_dir = vdir / "manufacturing"
         mfg_dir.mkdir(parents=True, exist_ok=True)
-        with (mfg_dir / "BOM_v2.0_nfc_led.csv").open("w", newline="", encoding="utf-8-sig") as f:
-            w = csv.DictWriter(f, fieldnames=["Designator", "Comment", "Footprint", "LCSC Part #", "MPN", "Qty", "Description"])
+        for fname, fields, rows in [
+            ("BOM_v2.0_nfc_led.csv", ["Designator", "Comment", "Footprint", "LCSC Part #", "MPN", "Qty", "Description"], elec["bom"]),
+            ("CPL_v2.0_nfc_led.csv", ["Designator", "Mid X", "Mid Y", "Layer", "Rotation"], elec["cpl"]),
+        ]:
+            buf = io.StringIO()
+            w = csv.DictWriter(buf, fieldnames=fields, lineterminator="\r\n")
             w.writeheader()
-            w.writerows(elec["bom"])
-        with (mfg_dir / "CPL_v2.0_nfc_led.csv").open("w", newline="", encoding="utf-8-sig") as f:
-            w = csv.DictWriter(f, fieldnames=["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-            w.writeheader()
-            w.writerows(elec["cpl"])
+            w.writerows(rows)
+            payload = buf.getvalue().encode("utf-8-sig")
+            target = mfg_dir / fname
+            if not target.exists() or target.read_bytes() != payload:
+                try:
+                    target.write_bytes(payload)
+                except PermissionError:
+                    print(f"  [WARN] {fname} is open in another app; keeping existing file.")
 
     report = {
         "variant": variant,

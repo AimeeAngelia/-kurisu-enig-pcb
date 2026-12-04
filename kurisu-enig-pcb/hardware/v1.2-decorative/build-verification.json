@@ -24,7 +24,7 @@
       "recall": 0.9683
     },
     "Gerber_BottomSilkscreenLayer.GBO": {
-      "iou": 0.8999,
+      "iou": 0.9015,
       "recall": 0.9854
     }
   },

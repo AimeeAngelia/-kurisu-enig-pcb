@@ -236,18 +236,7 @@ def refine_variant(src_dir: Path, out_dir: Path, variant: str) -> dict:
     )
     b_silk[pw_y0:pw_y1, pw_x0:pw_x1] |= pw_block
 
-    # 4d. Pre-embed "JLCJLCJLCJLC" customer code placeholder at bottom-center back margin (unobtrusive!)
-    # Visual back center-bottom between globe/text and bars: Y=[97.0..98.3] mm, visual X=[23.0..34.5] mm
-    # Top-view X=[15.3..26.8] mm (completely clear on B_Cu and B_Silk!)
-    jlc_x0, jlc_y0 = mm_to_px_x(16.0, w), mm_to_px_y(96.8, h)
-    jlc_x1, jlc_y1 = mm_to_px_x(27.0, w), mm_to_px_y(98.2, h)
-    jlc_block = render_text_mask(
-        jlc_x1 - jlc_x0,
-        jlc_y1 - jlc_y0,
-        [("JLCJLCJLCJLC", FONT_MONO_BOLD, 44, (14, 12))],
-        mirror_x=True,
-    )
-    b_silk[jlc_y0:jlc_y1, jlc_x0:jlc_x1] |= jlc_block
+    # 4d. Keep bottom-center back margin clean (no baked-in JLCJLCJLCJLC; user places customer code manually)
 
     # ------------------------------------------------------------------
     # 5. Translucent FR-4 Divergence Meter ("1.048596") Backlight Windows

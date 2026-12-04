@@ -36,12 +36,12 @@
     "silk_within_clearance_of_opening_px": 0,
     "silk_within_clearance_threshold_mm": 0.15,
     "thin_copper_pct": 1.79,
-    "thin_silk_pct": 28.33,
+    "thin_silk_pct": 27.31,
     "narrow_mask_bridge_le_0_12mm_mm2": 8.18,
     "narrow_mask_bridge_le_target_mm2": 221.23,
     "mask_bridge_target_mm": 0.18,
     "min_copper_edge_clearance_mm": 0.34,
-    "min_silk_edge_clearance_mm": 2.2
+    "min_silk_edge_clearance_mm": 2.24
   },
   "variant": "v2.0-nfc-led",
   "code128_barcode": {
@@ -85,8 +85,8 @@
       "vertices": 160114
     },
     "B_Silkscreen": {
-      "contours": 256,
-      "vertices": 12882
+      "contours": 244,
+      "vertices": 12490
     }
   }
 }
