@@ -1,0 +1,9 @@
+﻿Designator,Comment,Footprint,LCSC Part #,MPN,Qty,Description
+U1,NT3H2111W0FHKH,XQFN-8_1.6x1.6mm_P0.5mm,C710403,NT3H2111W0FHKH,1,"NXP NTAG I2C plus 1K NFC Type 2 Tag IC (Cin=50pF, default-on VOUT energy harvesting)"
+C2,220nF 16V,0402,C285193,0402X224K160NT,1,NT3H2111 VOUT energy harvesting reservoir capacitor (max 220nF per NXP datasheet)
+R1,330R 1%,0402,C25104,0402WGF3300TCE,1,LED low-side current-limiting ballast resistor (~0.8-1.2 mA per LED from NFC VOUT)
+D1,LED_Orange_600nm,0402,C130720,FC-F1005HOK-600H5,1,"0402 600nm warm orange LED (solder FACE-DOWN over FR-4 Nixie window; Pin2=Anode/VOUT, Pin1=Cathode/R)"
+R2,330R 1%,0402,C25104,0402WGF3300TCE,1,LED low-side current-limiting ballast resistor (~0.8-1.2 mA per LED from NFC VOUT)
+D2,LED_Orange_600nm,0402,C130720,FC-F1005HOK-600H5,1,"0402 600nm warm orange LED (solder FACE-DOWN over FR-4 Nixie window; Pin2=Anode/VOUT, Pin1=Cathode/R)"
+R3,330R 1%,0402,C25104,0402WGF3300TCE,1,LED low-side current-limiting ballast resistor (~0.8-1.2 mA per LED from NFC VOUT)
+D3,LED_Orange_600nm,0402,C130720,FC-F1005HOK-600H5,1,"0402 600nm warm orange LED (solder FACE-DOWN over FR-4 Nixie window; Pin2=Anode/VOUT, Pin1=Cathode/R)"

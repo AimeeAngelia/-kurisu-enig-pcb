@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440">
+  <style>
+    .bg { fill: #121512; }
+    .wire { stroke: #d8b86e; stroke-width: 2.2; fill: none; }
+    .gnd { stroke: #8aa29e; stroke-width: 2.2; fill: none; }
+    .box { fill: #1c221d; stroke: #d8b86e; stroke-width: 2; rx: 6; }
+    .led { fill: #ff7b14; stroke: #ffd29d; stroke-width: 1.5; }
+    .txt { fill: #f2f2ee; font-family: Consolas, monospace; font-size: 13px; }
+    .title { fill: #d8b86e; font-family: Consolas, monospace; font-size: 17px; font-weight: bold; }
+    .sub { fill: #a4b0a8; font-family: Consolas, monospace; font-size: 11.5px; }
+  </style>
+  <rect class="bg" width="960" height="440"/>
+  <text class="title" x="28" y="34">KURISU ENIG PCB v2.0 — 13.56 MHz PASSIVE NFC + WARM ORANGE NIXIE BACKLIGHT</text>
+  <text class="sub" x="28" y="55">Single-Chip Passive Architecture: NXP NT3H2111W0FHKH (C710403, Cin=50pF, VOUT Default ON — Zero Firmware/I2C Required)</text>
+
+  <!-- ANT1 -->
+  <rect class="box" x="40" y="130" width="145" height="165"/>
+  <text class="title" x="55" y="160">ANT1</text>
+  <text class="txt" x="55" y="182">13.56 MHz</text>
+  <text class="sub" x="55" y="202">44.8 x 14.0 mm</text>
+  <text class="sub" x="55" y="220">6.85T Stealth F.Cu</text>
+  <text class="sub" x="55" y="238">L ≈ 2.586 µH</text>
+  <text class="sub" x="55" y="256">f₀ ≈ 13.531 MHz</text>
+  <text class="sub" x="55" y="274">R_dc ≈ 1.39 Ω</text>
+
+  <!-- LA / LB wires + C1 -->
+  <path class="wire" d="M 185 170 L 340 170"/>
+  <path class="wire" d="M 185 255 L 340 255"/>
+  <text class="sub" x="200" y="162">NFC_LA</text>
+  <text class="sub" x="200" y="247">NFC_LB</text>
+  <path class="wire" d="M 262 170 L 262 204 M 262 220 L 262 255"/>
+  <line x1="246" y1="204" x2="278" y2="204" stroke="#d8b86e" stroke-width="3"/>
+  <line x1="246" y1="220" x2="278" y2="220" stroke="#d8b86e" stroke-width="3"/>
+  <text class="txt" x="284" y="210">C1 (0402)</text>
+  <text class="sub" x="284" y="226">DNP / 1-15pF</text>
+
+  <!-- U1 NT3H2111 -->
+  <rect class="box" x="340" y="125" width="185" height="175"/>
+  <text class="title" x="355" y="152">U1: NT3H2111</text>
+  <text class="sub" x="355" y="170">XQFN-8 (C710403)</text>
+  <text class="txt" x="350" y="195">1: LA</text>
+  <text class="txt" x="350" y="260">8: LB</text>
+  <text class="txt" x="448" y="195">VOUT :7</text>
+  <text class="txt" x="456" y="260">VSS :2</text>
+  <text class="sub" x="355" y="225">Cin=50pF | 1KB NDEF</text>
+  <text class="sub" x="355" y="286">Pins 3,4,5,6: NC</text>
+
+  <!-- VOUT & GND Rails + C2 -->
+  <path class="wire" d="M 525 170 L 870 170"/>
+  <path class="gnd" d="M 525 255 L 605 255 L 605 335 L 870 335"/>
+  <text class="sub" x="540" y="160">VOUT (~2.0-3.0V Harvested)</text>
+  <text class="sub" x="540" y="246">GND (VSS)</text>
+  <path class="wire" d="M 605 170 L 605 204 M 605 220 L 605 255"/>
+  <line x1="589" y1="204" x2="621" y2="204" stroke="#d8b86e" stroke-width="3"/>
+  <line x1="589" y1="220" x2="621" y2="220" stroke="#d8b86e" stroke-width="3"/>
+  <text class="txt" x="628" y="210">C2 220nF</text>
+  <text class="sub" x="628" y="226">C285193 (0402)</text>
+
+  <!-- 3 LED Branches (Low-side resistor: VOUT -> D_i -> R_i -> GND, matches planar PCB) -->
+  <!-- Branch 1 -->
+  <path class="wire" d="M 730 170 L 730 198 M 730 222 L 730 250"/>
+  <polygon class="led" points="718,198 742,198 730,222"/>
+  <line x1="718" y1="222" x2="742" y2="222" stroke="#ffd29d" stroke-width="2.5"/>
+  <rect class="box" x="720" y="250" width="20" height="45"/>
+  <path class="gnd" d="M 730 295 L 730 335"/>
+  <text class="sub" x="745" y="214">D1</text>
+  <text class="sub" x="745" y="276">R1 330Ω</text>
+
+  <!-- Branch 2 -->
+  <path class="wire" d="M 800 170 L 800 198 M 800 222 L 800 250"/>
+  <polygon class="led" points="788,198 812,198 800,222"/>
+  <line x1="788" y1="222" x2="812" y2="222" stroke="#ffd29d" stroke-width="2.5"/>
+  <rect class="box" x="790" y="250" width="20" height="45"/>
+  <path class="gnd" d="M 800 295 L 800 335"/>
+  <text class="sub" x="815" y="214">D2</text>
+  <text class="sub" x="815" y="276">R2 330Ω</text>
+
+  <!-- Branch 3 -->
+  <path class="wire" d="M 870 170 L 870 198 M 870 222 L 870 250"/>
+  <polygon class="led" points="858,198 882,198 870,222"/>
+  <line x1="858" y1="222" x2="882" y2="222" stroke="#ffd29d" stroke-width="2.5"/>
+  <rect class="box" x="860" y="250" width="20" height="45"/>
+  <path class="gnd" d="M 870 295 L 870 335"/>
+  <text class="sub" x="885" y="214">D3</text>
+  <text class="sub" x="885" y="276">R3 330Ω</text>
+
+  <text class="txt" x="715" y="365">D1..D3: 0402 600nm Warm Orange</text>
+  <text class="sub" x="715" y="383">C130720 (Vf≈1.9V, Face-Down Backlight)</text>
+  <text class="sub" x="715" y="401">Illuminates front "1.048596" FR-4 window</text>
+  <text class="sub" x="28" y="405">R1..R3: 330Ω 1% 0402 (C25104) | Total load ≈ 2.5-3.5 mA @ strong phone field — keeps NFC NDEF link stable</text>
+</svg>

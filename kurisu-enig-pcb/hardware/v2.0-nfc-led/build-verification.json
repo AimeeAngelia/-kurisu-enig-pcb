@@ -1,0 +1,61 @@
+{
+  "variant": "v2.0-nfc-led",
+  "kicad_project": "hardware/v2.0-nfc-led/kicad/kurisu-nfc-v2.0.kicad_pro",
+  "gerber_zip": "hardware/v2.0-nfc-led/gerber/Gerber_kurisu_v2.0_nfc_led.zip",
+  "gerber_raster_verification": {
+    "Gerber_TopLayer.GTL": {
+      "iou": 0.7805,
+      "recall": 0.9964
+    },
+    "Gerber_TopSolderMaskLayer.GTS": {
+      "iou": 0.9416,
+      "recall": 0.9966
+    },
+    "Gerber_TopSilkscreenLayer.GTO": {
+      "iou": 0.8898,
+      "recall": 0.965
+    },
+    "Gerber_BottomLayer.GBL": {
+      "iou": 0.8659,
+      "recall": 0.9737
+    },
+    "Gerber_BottomSolderMaskLayer.GBS": {
+      "iou": 0.9117,
+      "recall": 0.9748
+    },
+    "Gerber_BottomSilkscreenLayer.GBO": {
+      "iou": 0.9,
+      "recall": 0.9852
+    }
+  },
+  "electrical_drc": {
+    "front_art_direct_short_px": 0,
+    "back_art_direct_short_px": 0,
+    "front_art_clearance_lt_0_20mm_px": 0,
+    "back_art_clearance_lt_0_20mm_px": 0,
+    "elec_edge_clearance_lt_0_30mm_px": 0,
+    "net_to_net_shorts": [],
+    "net_to_net_lt_0_14mm": [],
+    "electrical_drc_clean": true
+  },
+  "nfc_coil_spec": {
+    "outer_mm": [
+      44.8,
+      14.0
+    ],
+    "inner_clear_mm": [
+      38.55,
+      7.75
+    ],
+    "turns": 6.75,
+    "trace_w_mm": 0.25,
+    "trace_s_mm": 0.25,
+    "inductance_uH": 2.586,
+    "trace_length_mm": 709.4,
+    "r_dc_ohm": 1.39,
+    "chip_cin_pF": 50.0,
+    "est_stray_pF": 3.5,
+    "est_resonance_MHz_without_ctune": 13.531,
+    "recommended_ctune_pF": -0.2
+  }
+}
